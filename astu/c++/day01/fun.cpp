@@ -14,6 +14,23 @@ using namespace std;
 
 
 //函数可以在 c++ 中重载
+int add(int a, int b)
+{
+    return a + b;
+}
+double add(double a, double b)
+{
+    return a + b;
+}
+int main(){
+    int a = 1;
+    int b = 2;
+    cout << add(a, b) << endl;
+    double c = 1.1;
+    double d = 2.2;
+    cout << add(c, d) << endl;
+    return 0;
+}
 
 
 
