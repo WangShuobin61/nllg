@@ -1,0 +1,6 @@
+git branch  判断目录
+git checkout master  更改目录
+git pull origin master  拉取最新更改
+git add .  将你本地的新文件和更改添加到暂存区
+git commit -m "Your commit message" 提交你的更改，并添加提交信息：
+git push origin master 将你的提交推送到 Gitee 的远程仓库：
