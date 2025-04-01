@@ -20,24 +20,35 @@ private:
     char* name;
     int age;
     double score;
+    static double sum_score;
+    static int cnt;
 public:
     Student(int id, const char* name, int age, double score);
     Student(const Student &s);
     ~Student();
     void displayInfo();
+    static void displayAverageScore(); 
 };
+
+double Student::sum_score = 0;
+int Student::cnt = 0;
 
 Student::Student(int id, const char* name, int age, double score):id(id), age(age), score(score)
 {
     this->name = new char[NAMESIZE];
     strncpy(this->name,name,NAMESIZE-1);
     this->name[NAMESIZE - 1] = '\0';
+    sum_score += score;
+    cnt++;
 }
 // 拷贝构造函数定义
 Student::Student(const Student &s) : id(s.id), age(s.age), score(s.score) {
     this->name = new char[NAMESIZE];
     strncpy(this->name, s.name, NAMESIZE - 1);
     this->name[NAMESIZE - 1] = '\0';
+
+    sum_score += s.score;
+    cnt++;
 }
 
 // 析构函数定义
@@ -52,16 +63,29 @@ void Student::displayInfo() {
     cout << "Age: " << age << endl;
     cout << "Score: " << score << endl;
 }
+// 静态成员函数实现
+void Student::displayAverageScore() {
+    if (cnt > 0) {
+        cout << "Average Score: " << sum_score / cnt << endl;
+    } else {
+        cout << "No students yet." << endl;
+    }
+}
+
 
 int main() {
-    Student s1(1, "John", 20, 85.5);
+    Student s1(1, "史新超", 22, 59.8);
     Student s2(s1);
+    Student s3(3, "李爱超", 38, 9.8);
+    Student s4(4, "王烁", 21, 99.8);
 
     cout << "Student 1 information:" << endl;
     s1.displayInfo();
 
     cout << "\nStudent 2 information:" << endl;
     s2.displayInfo();
+
+    Student::displayAverageScore();
 
     return 0;
 }
