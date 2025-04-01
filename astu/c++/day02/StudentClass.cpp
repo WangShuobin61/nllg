@@ -28,6 +28,8 @@ public:
     ~Student();
     void displayInfo();
     static void displayAverageScore(); 
+    friend void displayPrivateInfo(const Student &s);
+    double getScore() const;
 };
 
 double Student::sum_score = 0;
@@ -63,15 +65,17 @@ void Student::displayInfo() {
     cout << "Age: " << age << endl;
     cout << "Score: " << score << endl;
 }
+
 // 静态成员函数实现
 void Student::displayAverageScore() {
     if (cnt > 0) {
-        cout << "Average Score: " << sum_score / cnt << endl;
+        cout << "学员数: " << cnt << endl;
+        cout << "学员总成绩: " << sum_score << endl;
+        cout << "学员平均成绩: " << sum_score / cnt << endl;
     } else {
         cout << "No students yet." << endl;
     }
 }
-
 
 int main() {
     Student s1(1, "史新超", 22, 59.8);
@@ -84,6 +88,12 @@ int main() {
 
     cout << "\nStudent 2 information:" << endl;
     s2.displayInfo();
+
+    cout << "\nStudent 3 information:" << endl;
+    s3.displayInfo();
+
+    cout << "\nStudent 4 information:" << endl;
+    s4.displayInfo();
 
     Student::displayAverageScore();
 
