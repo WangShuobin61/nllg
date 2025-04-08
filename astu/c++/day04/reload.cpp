@@ -83,17 +83,36 @@ int main(void)
 {
     Complex c1(1.2, 7.2);
     Complex c2(2.3, 5.6);
+    cout << "c1: ";
     c1.show();
+    cout << "c2: ";
     c2.show();
     
+    cout << "c1 + c2 = ";
     Complex c3 = c1 + c2;
     c3.show();
+    cout << "c1 - c2 = ";
     Complex c4 = c1 - c2;
     c4.show();
+    cout << "c1 * c2 = ";
     Complex c5 = c1 * c2;
     c5.show();
+    cout << "c1 / c2 = ";
     Complex c6 = c1 / c2;
     c6.show();
+    cout << "c1 += c2 = ";
+    c1 += c2;
+    c1.show();
+    cout << "c1 == c2 : ";
+    if(c1 == c2)
+    {
+        cout << "c1 == c2" << endl;
+    }
+    else
+    {
+        cout << "c1 != c2" << endl;
+    }
+
     
 
     return 0;
