@@ -1,0 +1,22 @@
+# Large binary files and installers
+*.deb
+*.tar
+*.tar.gz
+*.tar.bz2
+*.tar.zx
+*.mp3
+
+# Build artifacts and intermediate files
+*.o
+*.so
+*.a
+*.exe
+*.out
+*.class
+*.log
+
+# Dependency directories
+node_modules/
+__pycache__/
+dist/
+build/
