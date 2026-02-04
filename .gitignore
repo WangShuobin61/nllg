@@ -4,7 +4,7 @@
 *.tar.gz
 *.tar.bz2
 *.tar.zx
-*.mp3
+# *.mp3
 
 # Build artifacts and intermediate files
 *.o
